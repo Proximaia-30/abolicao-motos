@@ -31,85 +31,53 @@
     --green:#25d366;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;overflow-x:hidden}
-  h1,h2,h3,.disp{font-family:'Archivo',sans-serif;letter-spacing:-.02em}
+  h1,h2,h3{font-family:'Archivo',sans-serif;letter-spacing:-.02em}
   img{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:460px;margin:0 auto;padding:0 20px}
 
-  /* brandbar */
-  .brandbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  .brandbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
     padding:12px 20px;background:rgba(10,10,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .brandbar img{height:34px;width:auto}
   .wa-chip{display:flex;align-items:center;gap:7px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.35);
     color:#7deea8;font:600 12.5px 'Inter';padding:7px 13px;border-radius:99px}
   .wa-chip svg{width:14px;height:14px;fill:#25d366}
 
-  /* reveal */
-  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
-  .rv.on{opacity:1;transform:none}
+  /* ---------- scroll-driven track ---------- */
+  .track{height:560vh;position:relative}
+  .pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+  .glow{position:absolute;left:50%;top:58%;width:130vw;height:80vh;transform:translate(-50%,-50%);
+    background:radial-gradient(50% 50% at 50% 50%,rgba(232,50,30,.28),transparent 70%);pointer-events:none}
 
-  /* hero */
-  .hero{padding:44px 0 26px;position:relative}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 11px 'Archivo';letter-spacing:.22em;color:var(--or);text-transform:uppercase}
-  .eyebrow::before{content:'';width:22px;height:2px;background:var(--grad);border-radius:2px}
-  .hero h1{font-size:clamp(34px,9.6vw,46px);font-weight:900;line-height:1.06;margin:16px 0 14px}
-  .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--mut);font-size:15.5px;line-height:1.55;max-width:34ch}
-  .hero-ctas{display:flex;gap:10px;margin-top:22px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;font:700 14.5px 'Archivo';padding:14px 20px;border:0;cursor:pointer}
-  .btn-wa{background:var(--green);color:#062b14;width:100%}
-  .btn-wa svg{width:18px;height:18px;fill:#062b14}
-  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
-
-  /* stage card (container-scroll) */
-  .stage{margin:26px 0 8px;border-radius:26px;background:
-      radial-gradient(120% 90% at 50% 108%,rgba(232,50,30,.34),transparent 60%),
-      linear-gradient(180deg,#17171f,#101018);
-    border:1px solid var(--line);overflow:hidden;position:relative;
-    transform:perspective(1100px) rotateX(9deg) scale(.94);transform-origin:50% 100%;
-    transition:transform .1s linear;will-change:transform}
-  .stage .tag{position:absolute;top:16px;left:16px;z-index:2;font:800 10.5px 'Archivo';letter-spacing:.18em;color:#ffb18f;
-    background:rgba(232,50,30,.16);border:1px solid rgba(255,106,31,.35);padding:6px 11px;border-radius:99px}
-  .stage img{width:88%;margin:18px auto 6px;filter:drop-shadow(0 26px 28px rgba(0,0,0,.55))}
-  .stage .cap{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px 18px}
-  .stage .cap b{font:800 16px 'Archivo'}
-  .stage .cap span{font:600 12px 'Inter';color:var(--mut)}
-
-  /* switcher */
-  .switch{padding:44px 0 6px;text-align:center}
-  .switch h2{font-size:clamp(26px,7.4vw,34px);font-weight:900;line-height:1.1}
-  .switch h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sw-tabs{display:inline-flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px;margin-top:18px}
-  .sw-tab{border:0;cursor:pointer;display:flex;align-items:center;gap:8px;font:700 13px 'Archivo';color:var(--mut);
-    background:transparent;padding:9px 16px;border-radius:99px;transition:all .25s}
-  .sw-tab .dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
-  .sw-tab.sel{background:var(--grad);color:#fff}
-  .sw-tab.sel .dot{border-color:#fff}
-  .sw-stage{position:relative;height:400px;margin-top:8px}
-  .sw-stage img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;
-    opacity:0;transform:scale(.96);transition:opacity .45s ease,transform .45s ease;
-    filter:drop-shadow(0 30px 30px rgba(0,0,0,.5))}
-  .sw-stage img.show{opacity:1;transform:scale(1)}
-  .spec-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
-  .chip{font:600 12.5px 'Inter';color:#e8e8f0;background:var(--card);border:1px solid var(--line);padding:8px 13px;border-radius:99px}
+  .cap{position:absolute;left:0;right:0;top:11vh;padding:0 22px;text-align:center;opacity:0;will-change:opacity,transform}
+  .cap .eyebrow{display:inline-flex;align-items:center;gap:8px;font:800 11px 'Archivo';letter-spacing:.22em;color:var(--or);text-transform:uppercase}
+  .cap .eyebrow::before{content:'';width:20px;height:2px;background:var(--grad);border-radius:2px}
+  .cap .eyebrow::after{content:'';width:20px;height:2px;background:var(--grad);border-radius:2px}
+  .cap h1,.cap h2{font-size:clamp(30px,8.6vw,42px);font-weight:900;line-height:1.08;margin:12px 0 10px}
+  .cap h1 em,.cap h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cap p{color:var(--mut);font-size:14.5px;line-height:1.55;max-width:36ch;margin:0 auto}
+  .cap .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
+  .chip{font:600 12px 'Inter';color:#e8e8f0;background:rgba(20,20,29,.9);border:1px solid var(--line);padding:8px 12px;border-radius:99px}
   .chip b{color:var(--or);font-weight:700}
 
-  /* specs grid */
-  .specs{padding:44px 0 4px}
+  .sc{position:absolute;left:50%;top:0;width:78vw;max-width:340px;height:88vw;max-height:430px;will-change:transform;pointer-events:none;z-index:5}
+  .sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:0;transition:opacity .5s ease;
+    filter:drop-shadow(0 34px 30px rgba(0,0,0,.55))}
+  .sc img.on{opacity:1}
+
+  .hint{position:absolute;bottom:26px;left:0;right:0;text-align:center;font:600 11.5px 'Inter';color:var(--mut);
+    letter-spacing:.14em;text-transform:uppercase;opacity:0}
+  .hint::after{content:'';display:block;width:1px;height:26px;margin:8px auto 0;background:linear-gradient(180deg,var(--or),transparent)}
+
+  /* ---------- normal flow after track ---------- */
+  .flow{position:relative;z-index:10;background:var(--bg)}
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+  .rv.on{opacity:1;transform:none}
   .sec-label{font:800 11px 'Archivo';letter-spacing:.22em;color:var(--or);text-transform:uppercase;display:flex;align-items:center;gap:8px}
   .sec-label::before{content:'';width:22px;height:2px;background:var(--grad);border-radius:2px}
-  .specs h2,.bento h2,.visit h2{font-size:clamp(24px,6.8vw,32px);font-weight:900;margin:12px 0 18px;line-height:1.12}
-  .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .scard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-  .scard .ic{width:36px;height:36px;border-radius:11px;background:rgba(255,106,31,.14);display:grid;place-items:center;margin-bottom:11px}
-  .scard .ic svg{width:18px;height:18px;fill:var(--or)}
-  .scard b{font:800 15px 'Archivo';display:block;margin-bottom:3px}
-  .scard span{font:500 12.5px 'Inter';color:var(--mut);line-height:1.45;display:block}
-
-  /* bento */
-  .bento{padding:44px 0 4px}
+  .bento,.visit{padding:44px 0 4px}
+  .bento h2,.visit h2{font-size:clamp(24px,6.8vw,32px);font-weight:900;margin:12px 0 18px;line-height:1.12}
   .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .bcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden}
   .bcard.photo{grid-column:1/-1;padding:0;min-height:190px}
@@ -119,9 +87,6 @@
   .bcard b{font:800 15px 'Archivo';display:block;margin-bottom:3px}
   .bcard span{font:500 12.5px 'Inter';color:var(--mut);line-height:1.45;display:block}
   .bcard .yr{font:900 26px 'Archivo';background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:4px}
-
-  /* visit */
-  .visit{padding:44px 0 4px}
   .vcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
   .vrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
   .vrow:last-child{border:0}
@@ -129,23 +94,22 @@
   .vrow .ic svg{width:16px;height:16px;fill:var(--or)}
   .vrow b{font:700 14px 'Archivo';display:block}
   .vrow span{font:500 13px 'Inter';color:var(--mut);line-height:1.5}
-
-  /* final cta */
   .cta{margin:44px 20px 26px;border-radius:26px;padding:34px 24px;text-align:center;
     background:radial-gradient(120% 130% at 50% 120%,rgba(232,50,30,.4),transparent 62%),linear-gradient(180deg,#17171f,#101018);
     border:1px solid rgba(255,106,31,.25)}
   .cta img{width:64%;max-width:250px;margin:0 auto 8px;filter:drop-shadow(0 22px 24px rgba(0,0,0,.5))}
   .cta h2{font-size:clamp(24px,7vw,32px);font-weight:900;line-height:1.12;margin:6px 0 10px}
   .cta p{color:var(--mut);font-size:14px;line-height:1.55;max-width:30ch;margin:0 auto 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;font:700 14.5px 'Archivo';padding:14px 20px;border:0;cursor:pointer}
+  .btn-wa{background:var(--green);color:#062b14;width:100%}
+  .btn-wa svg{width:18px;height:18px;fill:#062b14}
   .cta .note{font:500 12px 'Inter';color:var(--mut);margin-top:12px}
-
   footer{border-top:1px solid var(--line);padding:22px 20px 40px;display:flex;align-items:center;justify-content:space-between}
   footer .demo{font:600 12px 'Inter';color:var(--mut)}
   footer .soc{display:flex;gap:10px}
   footer .soc a{width:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
   footer .soc svg{width:16px;height:16px;fill:#c9c9d6}
 
-  /* cookie bar: slim, never overlaps content */
   #ckbar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(16,16,24,.97);border-top:1px solid var(--line);
     display:flex;align-items:center;gap:10px;padding:10px 14px;transform:translateY(110%);transition:transform .45s ease}
   #ckbar.show{transform:none}
@@ -166,133 +130,110 @@
   </a>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <span class="eyebrow rv">Motos elétricas · Abolição, RJ</span>
-    <h1 class="rv">Conecte-se ao <em>novo mundo</em> elétrico</h1>
-    <p class="rv">Motos e scooters elétricas sem precisar de CNH, com nota fiscal e garantia. Desde 2019 na Abolição.</p>
-    <div class="hero-ctas rv">
-      <a class="btn btn-wa" href="https://wa.link/wypm0a" target="_blank" rel="noopener">
+<div class="track" id="track">
+  <div class="pin">
+    <div class="glow"></div>
+
+    <div class="cap" id="cap0">
+      <span class="eyebrow">Motos elétricas · Abolição, RJ</span>
+      <h1>Conecte-se ao <em>novo mundo</em> elétrico</h1>
+      <p>Motos e scooters elétricas sem precisar de CNH, com nota fiscal e garantia. Desde 2019 na Abolição.</p>
+    </div>
+
+    <div class="cap" id="cap1">
+      <span class="eyebrow">Ficha rápida</span>
+      <h2>FYRON <em>1000W</em></h2>
+      <div class="chips">
+        <span class="chip">Motor <b>1000W</b></span>
+        <span class="chip">Até <b>32 km/h</b></span>
+        <span class="chip">Bateria de lítio <b>60V 20Ah</b></span>
+        <span class="chip"><b>Sem placa</b> e sem CNH</span>
+      </div>
+    </div>
+
+    <div class="cap" id="cap2">
+      <span class="eyebrow">Na loja agora</span>
+      <h2>Vermelha ou <em>branca</em>?</h2>
+      <p>As duas cores te esperando na loja. Continue rolando.</p>
+    </div>
+
+    <div class="cap" id="cap3">
+      <span class="eyebrow">Pronta para rodar</span>
+      <h2>Recarga na tomada de casa</h2>
+      <p>Bateria de lítio 60V 20Ah, recarga completa em 6 a 7 horas. Preço sob consulta, fale com a loja.</p>
+    </div>
+
+    <div class="sc" id="sc">
+      <img src="assets/fyron-red-cut.webp" alt="Scooter elétrica FYRON 1000W vermelha" id="imgRed" class="on">
+      <img src="assets/fyron-white-cut.webp" alt="Scooter elétrica FYRON 1000W branca" id="imgWhite">
+    </div>
+
+    <div class="hint" id="hint">Role para conhecer</div>
+  </div>
+</div>
+
+<div class="flow">
+  <section class="bento">
+    <div class="wrap">
+      <span class="sec-label rv">Por que a Abolição</span>
+      <h2 class="rv">Loja de verdade, perto de você</h2>
+      <div class="bgrid">
+        <div class="bcard photo rv">
+          <img src="assets/scene-storefront.jpg" alt="Fachada da Abolição Motos Elétricas">
+          <span class="lb">Rua Moreira, 9 · Abolição</span>
+        </div>
+        <div class="bcard rv"><span class="yr">2019</span><b>Desde 2019</b><span>Anos de estrada vendendo e cuidando de moto elétrica.</span></div>
+        <div class="bcard rv"><span class="yr">21x</span><b>No cartão</b><span>Facilidade para pagar do seu jeito.</span></div>
+        <div class="bcard rv"><b>Oficina própria</b><span>Manutenção, peças e customização com quem entende.</span></div>
+        <div class="bcard rv"><b>Nota fiscal + garantia</b><span>Compra segura do início ao fim.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit">
+    <div class="wrap">
+      <span class="sec-label rv">Visite a loja</span>
+      <h2 class="rv">Venha fazer parte desse futuro</h2>
+      <div class="vcard rv">
+        <div class="vrow">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></div>
+          <div><b>Rua Moreira, 9 — Abolição</b><span>Rio de Janeiro, RJ</span></div>
+        </div>
+        <div class="vrow">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 10.6 4 2.4-.8 1.3L11 13.5V7h2Z"/></svg></div>
+          <div><b>Seg a Sex, 10h às 18h · Sáb, 10h às 16h</b><span>Chame no WhatsApp e agende sua visita.</span></div>
+        </div>
+        <div class="vrow">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .6 3.6 1 1 0 0 1-.25 1Z"/></svg></div>
+          <div><b>(21) 99367-4177</b><span>WhatsApp e ligação.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta rv">
+    <img src="assets/fyron-white-cut.webp" alt="FYRON 1000W branca">
+    <h2>Sua scooter nova está a uma mensagem</h2>
+    <p>Sinta de perto antes de decidir. A loja responde rápido no WhatsApp.</p>
+    <a class="btn btn-wa" href="https://wa.link/wypm0a" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.3-.1.6.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+      Chamar a Abolição Motos no WhatsApp
+    </a>
+    <div class="note">Preços e condições sob consulta, fale com a loja.</div>
+  </section>
+
+  <footer>
+    <span class="demo">Demo feita pela Próxima IA</span>
+    <div class="soc">
+      <a href="https://www.instagram.com/abolicaomotoseletricas/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4Zm6.4-8.4a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"/></svg>
+      </a>
+      <a href="https://wa.link/wypm0a" target="_blank" rel="noopener" aria-label="WhatsApp">
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.3-.1.6.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
-        Chamar no WhatsApp
       </a>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="stage rv" id="stage">
-      <span class="tag">DESTAQUE DA LOJA</span>
-      <img src="assets/fyron-red-cut.webp" alt="Scooter elétrica FYRON 1000W vermelha" id="heroImg">
-      <div class="cap"><b>Scooter FYRON 1000W</b><span>Preço sob consulta</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="switch">
-  <div class="wrap">
-    <span class="sec-label rv">Na loja agora</span>
-    <h2 class="rv">Vermelha ou <em>branca</em>?</h2>
-    <div class="sw-tabs rv" role="tablist">
-      <button class="sw-tab sel" id="tab-red" role="tab"><span class="dot" style="background:#d21f2b"></span>Vermelha</button>
-      <button class="sw-tab" id="tab-white" role="tab"><span class="dot" style="background:#f2f2f5"></span>Branca</button>
-    </div>
-    <div class="sw-stage rv">
-      <img src="assets/fyron-red-cut.webp" alt="FYRON 1000W vermelha" id="img-red" class="show">
-      <img src="assets/fyron-white-cut.webp" alt="FYRON 1000W branca" id="img-white">
-    </div>
-    <div class="spec-chips rv">
-      <span class="chip">Motor <b>1000W</b></span>
-      <span class="chip">Até <b>32 km/h</b></span>
-      <span class="chip">Bateria de lítio <b>60V 20Ah</b></span>
-      <span class="chip"><b>Sem placa</b> e sem CNH</span>
-    </div>
-  </div>
-</section>
-
-<section class="specs">
-  <div class="wrap">
-    <span class="sec-label rv">Ficha rápida</span>
-    <h2 class="rv">Pronta para o seu dia a dia</h2>
-    <div class="sgrid">
-      <div class="scard rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div>
-        <b>Motor 1000W</b><span>Força de sobra para subir e acelerar no trânsito do Rio.</span>
-      </div>
-      <div class="scard rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h13a2 2 0 0 1 2 2v1h1a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm0 2v6h13V9H4Z"/></svg></div>
-        <b>Bateria de lítio</b><span>60V 20Ah, recarga completa em 6 a 7 horas na tomada de casa.</span>
-      </div>
-      <div class="scard rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8h-2a6 6 0 1 1-6-6V4Zm1 0v2a6 6 0 0 1 5 5h2a8 8 0 0 0-7-7Z"/></svg></div>
-        <b>Até 32 km/h</b><span>Velocidade ideal para circular no bairro e no dia a dia.</span>
-      </div>
-      <div class="scard rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-2 14-3.5-3.5 1.4-1.4L10 13.2l6.1-6.1 1.4 1.4L10 16Z"/></svg></div>
-        <b>Sem placa, sem CNH</b><span>Modelos que não precisam de emplacamento nem habilitação.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="bento">
-  <div class="wrap">
-    <span class="sec-label rv">Por que a Abolição</span>
-    <h2 class="rv">Loja de verdade, perto de você</h2>
-    <div class="bgrid">
-      <div class="bcard photo rv">
-        <img src="assets/scene-storefront.jpg" alt="Fachada da Abolição Motos Elétricas">
-        <span class="lb">Rua Moreira, 9 · Abolição</span>
-      </div>
-      <div class="bcard rv"><span class="yr">2019</span><b>Desde 2019</b><span>Anos de estrada vendendo e cuidando de moto elétrica.</span></div>
-      <div class="bcard rv"><span class="yr">21x</span><b>No cartão</b><span>Facilidade para pagar do seu jeito.</span></div>
-      <div class="bcard rv"><b>Oficina própria</b><span>Manutenção, peças e customização com quem entende.</span></div>
-      <div class="bcard rv"><b>Nota fiscal + garantia</b><span>Compra segura do início ao fim.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="visit">
-  <div class="wrap">
-    <span class="sec-label rv">Visite a loja</span>
-    <h2 class="rv">Venha fazer parte desse futuro</h2>
-    <div class="vcard rv">
-      <div class="vrow">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></div>
-        <div><b>Rua Moreira, 9 — Abolição</b><span>Rio de Janeiro, RJ</span></div>
-      </div>
-      <div class="vrow">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 10.6 4 2.4-.8 1.3L11 13.5V7h2Z"/></svg></div>
-        <div><b>Seg a Sex, 10h às 18h · Sáb, 10h às 16h</b><span>Chame no WhatsApp e agende sua visita.</span></div>
-      </div>
-      <div class="vrow">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .6 3.6 1 1 0 0 1-.25 1Z"/></svg></div>
-        <div><b>(21) 99367-4177</b><span>WhatsApp e ligação.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="cta rv">
-  <img src="assets/fyron-white-cut.webp" alt="FYRON 1000W branca">
-  <h2>Sua scooter nova está a uma mensagem</h2>
-  <p>Sinta de perto antes de decidir. A loja responde rápido no WhatsApp.</p>
-  <a class="btn btn-wa" href="https://wa.link/wypm0a" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.3-.1.6.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
-    Chamar a Abolição Motos no WhatsApp
-  </a>
-  <div class="note">Preços e condições sob consulta, fale com a loja.</div>
-</section>
-
-<footer>
-  <span class="demo">Demo feita pela Próxima IA</span>
-  <div class="soc">
-    <a href="https://www.instagram.com/abolicaomotoseletricas/" target="_blank" rel="noopener" aria-label="Instagram">
-      <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4Zm6.4-8.4a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"/></svg>
-    </a>
-    <a href="https://wa.link/wypm0a" target="_blank" rel="noopener" aria-label="WhatsApp">
-      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.3-.1.6.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.7.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
-    </a>
-  </div>
-</footer>
+  </footer>
+</div>
 
 <div id="ckbar">
   <p>Usamos cookies para melhorar sua experiência. Você aceita?</p>
@@ -302,42 +243,87 @@
 
 <script>
 (function(){
-  /* reveal on scroll (once) */
+  var track=document.getElementById('track'), sc=document.getElementById('sc');
+  var caps=[document.getElementById('cap0'),document.getElementById('cap1'),document.getElementById('cap2'),document.getElementById('cap3')];
+  var imgR=document.getElementById('imgRed'), imgW=document.getElementById('imgWhite');
+  var hint=document.getElementById('hint');
+
+  /* waypoints: [p, xVW, yVH, scale] — S-path down the page */
+  var wp=[
+    [0.00,   0, 46, 1.00],
+    [0.10, -13, 50, 0.97],
+    [0.22,  13, 52, 0.94],
+    [0.34, -13, 50, 0.97],
+    [0.46,  12, 52, 0.94],
+    [0.56,   0, 48, 1.04],  /* swap station */
+    [0.68, -12, 50, 0.97],
+    [0.80,  12, 52, 0.94],
+    [0.92,   0, 50, 0.90],
+    [1.00,   0, 50, 0.88]
+  ];
+  function lerp(a,b,t){return a+(b-a)*t}
+  function pos(p){
+    if(p<=wp[0][0]) return wp[0].slice(1);
+    for(var i=1;i<wp.length;i++){
+      if(p<=wp[i][0]){
+        var t=(p-wp[i-1][0])/(wp[i][0]-wp[i-1][0]);
+        t=t*t*(3-2*t); /* smoothstep between waypoints */
+        var a=wp[i-1],b=wp[i];
+        return [lerp(a[1],b[1],t),lerp(a[2],b[2],t),lerp(a[3],b[3],t)];
+      }
+    }
+    return wp[wp.length-1].slice(1);
+  }
+  /* caption windows [startIn, fullIn, fullOut, endOut] */
+  var cw=[[0.00,0.02,0.10,0.14],[0.17,0.21,0.30,0.34],[0.46,0.50,0.60,0.64],[0.72,0.76,0.90,0.96]];
+  function cvis(p,w){
+    if(p<w[0]||p>w[3]) return 0;
+    if(p<w[1]) return (p-w[0])/(w[1]-w[0]);
+    if(p>w[2]) return 1-(p-w[2])/(w[3]-w[2]);
+    return 1;
+  }
+
+  var target=0, cur=0, raf=null;
+  function measure(){
+    var r=track.getBoundingClientRect();
+    var total=track.offsetHeight-innerHeight;
+    target=Math.max(0,Math.min(1,-r.top/total));
+  }
+  function frame(){
+    measure();
+    cur+=(target-cur)*0.16;                 /* smoothed scroll = fluid */
+    if(Math.abs(target-cur)<0.0004) cur=target;
+    var xy=pos(cur);
+    var bob=Math.sin(cur*Math.PI*8)*3*(cur>0.02&&cur<0.98?1:0);
+    var lean=(xy[0]);                       /* lean into the direction */
+    var rot=Math.max(-7,Math.min(7,lean*0.55));
+    sc.style.transform='translate(-50%,0) translate('+xy[0].toFixed(2)+'vw,'+(xy[1]+bob*0.4).toFixed(2)+'vh) rotate('+rot.toFixed(2)+'deg) scale('+xy[2].toFixed(3)+')';
+    for(var i=0;i<4;i++){
+      var v=cvis(cur,cw[i]);
+      caps[i].style.opacity=v;
+      caps[i].style.transform='translateY('+((1-v)*3).toFixed(2)+'vh)';
+      caps[i].style.visibility=v>0?'visible':'hidden';
+    }
+    /* color swap at the station */
+    var white=cur>=0.56;
+    imgR.classList.toggle('on',!white);
+    imgW.classList.toggle('on',white);
+    hint.style.opacity=cur<0.03?1:0;
+    if(cur!==target) raf=requestAnimationFrame(frame); else raf=null;
+  }
+  addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(frame); },{passive:true});
+  frame();
+
+  /* flow reveals */
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
   },{threshold:.12});
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 
-  /* hero stage: container-scroll straighten, clamped, transform-only */
-  var stage=document.getElementById('stage');
-  function onScroll(){
-    var r=stage.getBoundingClientRect();
-    var vh=window.innerHeight;
-    /* 0 when card enters (top at 92% of vh), 1 when its top reaches 34% */
-    var p=(vh*0.92-r.top)/(vh*0.58);
-    p=Math.max(0,Math.min(1,p));
-    var e=1-Math.pow(1-p,2); /* ease-out */
-    var rx=(1-e)*9, sc=0.94+0.06*e;
-    stage.style.transform='perspective(1100px) rotateX('+rx.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
-  }
-  addEventListener('scroll',onScroll,{passive:true});
-  onScroll();
-
-  /* color switcher crossfade */
-  var tr=document.getElementById('tab-red'), tw=document.getElementById('tab-white');
-  var ir=document.getElementById('img-red'), iw=document.getElementById('img-white');
-  function sel(red){
-    tr.classList.toggle('sel',red); tw.classList.toggle('sel',!red);
-    ir.classList.toggle('show',red); iw.classList.toggle('show',!red);
-  }
-  tr.addEventListener('click',function(){sel(true)});
-  tw.addEventListener('click',function(){sel(false)});
-
-  /* cookie bar: shows after 1.6s, slim bottom bar, body padded while visible */
-  var ck=document.getElementById('ckbar');
-  var ckShown=false;
+  /* cookie bar: only after the track, never over hero */
+  var ck=document.getElementById('ckbar'), ckShown=false;
   function maybeCk(){ if(ckShown) return; try{ if(localStorage.getItem('ck')!=null) return; }catch(e){}
-    if(scrollY>innerHeight*0.6){ ckShown=true; ck.classList.add('show'); document.body.classList.add('ckpad'); removeEventListener('scroll',maybeCk); } }
+    if(scrollY>track.offsetHeight){ ckShown=true; ck.classList.add('show'); document.body.classList.add('ckpad'); removeEventListener('scroll',maybeCk); } }
   addEventListener('scroll',maybeCk,{passive:true});
   function done(v){ try{localStorage.setItem('ck',v)}catch(e){} ck.classList.remove('show'); document.body.classList.remove('ckpad'); }
   document.getElementById('ckok').addEventListener('click',function(){done('1')});
